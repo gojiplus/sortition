@@ -6,7 +6,7 @@ build-backend = "uv_build"
 name = "sortition"
 description = "Counterfactual evaluation for LLM routing policies"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Gaurav Sood" }]
@@ -23,7 +23,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Typing :: Typed",
@@ -32,7 +31,7 @@ dependencies = [
     "numpy>=2.5.5",
     "pydantic>=2.14.3",
     # Rule tables are the documented interface for the day-one policy.
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.2",
 ]
 version = "0.2.0"
 
@@ -40,15 +39,15 @@ version = "0.2.0"
 # The eval path must install without litellm or fastapi: it has to run on a
 # laptop against someone else's parquet file.
 eval = [
-    "scipy>=1.14",
+    "scipy>=1.16.0",
     "polars>=2.1.0",
-    "duckdb>=1.0",
+    "duckdb>=1.1.1",
     # Required at runtime by duckdb: .pl() converts results through
     # Arrow. Never imported directly, which is why deptry needs telling.
     "pyarrow>=26.0.1",
     # The default estimator is doubly robust, so a cross-fitted outcome model is
     # part of the eval path rather than an optional upgrade to it.
-    "scikit-learn>=1.5",
+    "scikit-learn>=1.5.2",
 ]
 train = [
     "sortition[eval]",
@@ -58,7 +57,7 @@ litellm = ["litellm>=1.96.0"]
 metrics = ["prometheus-client>=0.20"]
 s3 = ["boto3>=1.43.67"]
 postgres = ["psycopg[binary]>=3.3.9"]
-cli = ["sortition[eval]", "typer>=0.29.1", "rich>=13.0"]
+cli = ["sortition[eval]", "typer>=0.29.1", "rich>=13.8.0"]
 all = ["sortition[eval,train,litellm,cli,metrics]"]
 
 [project.urls]
@@ -86,7 +85,7 @@ docs = ["sphinx>=9.1.1", "furo", "myst-parser", "sphinx-copybutton", "py-canon @
 
 [tool.ruff]
 line-length = 88
-target-version = "py312"
+target-version = "py313"
 
 [tool.ruff.lint]
 external = ["DOC"]
