@@ -196,7 +196,9 @@ class LogStore:
         sql = _RANGE_QUERIES[(low is not None, high is not None)]
         params = [b for b in (low, high) if b is not None]
         with duckdb.connect() as conn:
-            return conn.execute(sql, [self._glob(table), *params]).pl()
+            # A relation, not execute(): duckdb 2.0 dropped .pl() from the
+            # connection execute() returns, and relations keep it on 1.x and 2.x.
+            return conn.sql(sql, params=[self._glob(table), *params]).pl()
 
     def load(
         self,
