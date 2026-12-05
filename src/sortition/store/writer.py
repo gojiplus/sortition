@@ -83,11 +83,15 @@ def _pad(day: str | None, days: int) -> str | None:
 # constant string is both verifiable by eye and unambiguous to duckdb's
 # partition pruner.
 _READ = "SELECT * FROM read_parquet(?, hive_partitioning = 1, union_by_name = 1)"
+# hive_partitioning infers dt as DATE and the bounds arrive as ISO strings.
+# duckdb 1.1 refuses to compare the two ("Cannot compare values of type DATE
+# and type VARCHAR"); later releases cast implicitly. The explicit cast keeps
+# the declared duckdb floor working.
 _RANGE_QUERIES: dict[tuple[bool, bool], str] = {
     (False, False): _READ,
-    (True, False): _READ + " WHERE dt >= ?",
-    (False, True): _READ + " WHERE dt <= ?",
-    (True, True): _READ + " WHERE dt >= ? AND dt <= ?",
+    (True, False): _READ + " WHERE dt >= CAST(? AS DATE)",
+    (False, True): _READ + " WHERE dt <= CAST(? AS DATE)",
+    (True, True): _READ + " WHERE dt >= CAST(? AS DATE) AND dt <= CAST(? AS DATE)",
 }
 
 
