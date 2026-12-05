@@ -2299,7 +2299,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "boto3", marker = "extra == 's3'", specifier = ">=1.43.67" },
-    { name = "duckdb", marker = "extra == 'eval'", specifier = ">=1.0" },
+    { name = "duckdb", marker = "extra == 'eval'", specifier = ">=1.1.1" },
     { name = "lightgbm", marker = "extra == 'train'", specifier = ">=4.5" },
     { name = "litellm", marker = "extra == 'litellm'", specifier = ">=1.96.0" },
     { name = "numpy", specifier = ">=2.5.5" },
@@ -2308,9 +2308,9 @@ requires-dist = [
     { name = "psycopg", extras = ["binary"], marker = "extra == 'postgres'", specifier = ">=3.3.9" },
     { name = "pyarrow", marker = "extra == 'eval'", specifier = ">=26.0.1" },
     { name = "pydantic", specifier = ">=2.14.3" },
-    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "rich", marker = "extra == 'cli'", specifier = ">=13.8.0" },
-    { name = "scikit-learn", marker = "extra == 'eval'", specifier = ">=1.5" },
+    { name = "scikit-learn", marker = "extra == 'eval'", specifier = ">=1.5.2" },
     { name = "scipy", marker = "extra == 'eval'", specifier = ">=1.16.0" },
     { name = "sortition", extras = ["eval"], marker = "extra == 'cli'" },
     { name = "sortition", extras = ["eval"], marker = "extra == 'train'" },
