@@ -39,7 +39,7 @@ version = "0.2.0"
 # The eval path must install without litellm or fastapi: it has to run on a
 # laptop against someone else's parquet file.
 eval = [
-    "scipy>=1.14",
+    "scipy>=1.16.0",
     "polars>=2.1.0",
     "duckdb>=1.0",
     # Required at runtime by duckdb: .pl() converts results through
@@ -57,7 +57,7 @@ litellm = ["litellm>=1.96.0"]
 metrics = ["prometheus-client>=0.20"]
 s3 = ["boto3>=1.43.67"]
 postgres = ["psycopg[binary]>=3.3.9"]
-cli = ["sortition[eval]", "typer>=0.29.1", "rich>=13.0"]
+cli = ["sortition[eval]", "typer>=0.29.1", "rich>=13.8.0"]
 all = ["sortition[eval,train,litellm,cli,metrics]"]
 
 [project.urls]
