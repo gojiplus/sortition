@@ -55,7 +55,7 @@ train = [
 ]
 litellm = ["litellm>=1.111.1"]
 metrics = ["prometheus-client>=0.20"]
-s3 = ["boto3>=1.44.13"]
+s3 = ["boto3>=1.44.15"]
 postgres = ["psycopg[binary]>=3.3.9"]
 cli = ["sortition[eval]", "typer>=0.29.3", "rich>=13.8.0"]
 all = ["sortition[eval,train,litellm,cli,metrics]"]
@@ -75,7 +75,7 @@ sortition = "sortition.cli:main"
 test = [
     "pytest>=9.2.0",
     "pytest-cov>=5.0",
-    "hypothesis>=6.170.23",
+    "hypothesis>=6.170.26",
     # A git reference, so it stays in dependency-groups and out of the published
     # extras: PyPI rejects direct URL references in project metadata.
     "simcheck @ git+https://github.com/finite-sample/simcheck",
