@@ -64,6 +64,7 @@ all = ["sortition[eval,train,litellm,cli,metrics]"]
 Homepage = "https://github.com/gojiplus/sortition"
 Repository = "https://github.com/gojiplus/sortition"
 Issues = "https://github.com/gojiplus/sortition/issues"
+Documentation = "https://gojiplus.github.io/sortition/"
 
 [project.scripts]
 sortition = "sortition.cli:main"
