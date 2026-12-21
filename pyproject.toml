@@ -56,7 +56,7 @@ train = [
 litellm = ["litellm>=1.112.2"]
 metrics = ["prometheus-client>=0.20"]
 s3 = ["boto3>=1.44.19"]
-postgres = ["psycopg[binary]>=3.3.9"]
+postgres = ["psycopg[binary]>=3.3.10"]
 cli = ["sortition[eval]", "typer>=0.29.3", "rich>=13.8.0"]
 all = ["sortition[eval,train,litellm,cli,metrics]"]
 
