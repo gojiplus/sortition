@@ -47,15 +47,15 @@ eval = [
     "pyarrow>=26.0.1",
     # The default estimator is doubly robust, so a cross-fitted outcome model is
     # part of the eval path rather than an optional upgrade to it.
-    "scikit-learn>=1.5.2",
+    "scikit-learn>=1.10.0",
 ]
 train = [
     "sortition[eval]",
     "lightgbm>=4.5",
 ]
-litellm = ["litellm>=1.112.2"]
+litellm = ["litellm>=1.113.4"]
 metrics = ["prometheus-client>=0.20"]
-s3 = ["boto3>=1.44.19"]
+s3 = ["boto3>=1.44.23"]
 postgres = ["psycopg[binary]>=3.3.10"]
 cli = ["sortition[eval]", "typer>=0.29.3", "rich>=13.8.0"]
 all = ["sortition[eval,train,litellm,cli,metrics]"]
@@ -76,12 +76,12 @@ sortition = "sortition.cli:main"
 test = [
     "pytest>=9.2.0",
     "pytest-cov>=5.0",
-    "hypothesis>=6.170.32",
+    "hypothesis>=6.173.3",
     # A git reference, so it stays in dependency-groups and out of the published
     # extras: PyPI rejects direct URL references in project metadata.
     "simcheck @ git+https://github.com/finite-sample/simcheck",
 ]
-dev = ["sortition[all]", {include-group = "test"}, "ruff>=0.17.6", "pyright>=1.1.390", "pydoclint>=0.12.0", "deptry>=0.20", "codespell>=2.4"]
+dev = ["sortition[all]", {include-group = "test"}, "ruff>=0.17.7", "pyright>=1.1.390", "pydoclint>=0.12.0", "deptry>=0.20", "codespell>=2.4"]
 docs = ["sphinx>=9.2.0", "furo", "myst-parser", "sphinx-copybutton", "py-canon @ git+https://github.com/gojiplus/py-canon@v1"]
 
 [tool.ruff]
