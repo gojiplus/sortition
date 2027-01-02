@@ -34,10 +34,11 @@ from sortition.decide.engine import ExplorationConfig
 from sortition.decide.tree import TreePolicy
 from sortition.features import infer_spec, matrix
 from sortition.frame import to_arrays
-from sortition.schema import PolicyArtifact
 
 if TYPE_CHECKING:
     import polars as pl
+
+    from sortition.schema import PolicyArtifact
 
 logger = logging.getLogger(__name__)
 

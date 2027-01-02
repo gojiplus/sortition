@@ -18,11 +18,14 @@ import textwrap
 import threading
 import time
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
 from sortition.store import DECISIONS, LogStore, ParquetSink
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _row(i: int) -> dict[str, object]:

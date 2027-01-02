@@ -5,7 +5,7 @@ from __future__ import annotations
 import random
 import threading
 from collections import Counter
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -22,6 +22,9 @@ from sortition.decide import (
     save,
 )
 from sortition.decide.artifact import content_hash
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 ARMS = ("cheap", "standard", "premium")
 

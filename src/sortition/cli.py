@@ -268,7 +268,7 @@ def _git_sha() -> str | None:
             timeout=5,
             check=False,
         )
-    except (OSError, subprocess.SubprocessError):
+    except OSError, subprocess.SubprocessError:
         return None
     return result.stdout.strip() or None if result.returncode == 0 else None
 

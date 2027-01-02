@@ -6,13 +6,16 @@ runs: generate a log, write parquet, read it back, and get an answer.
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 from unittest.mock import patch
 
 import pytest
 from typer.testing import CliRunner
 
 from sortition.cli import app
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 runner = CliRunner()
 

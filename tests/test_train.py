@@ -10,7 +10,7 @@ computable value, so an estimate exceeding it is a bug rather than a triumph.
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import polars as pl
@@ -22,6 +22,9 @@ from sortition.sim import epsilon_greedy_policy, make_problem, sample_logs
 from sortition.sim.to_frame import to_frame
 from sortition.targets import PolicyTarget
 from sortition.train import train, train_test_split
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _logs(*, n: int = 20_000, epsilon: float = 0.5, seed: int = 0) -> pl.DataFrame:

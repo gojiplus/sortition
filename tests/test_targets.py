@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import random
 import re
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import pytest
@@ -32,6 +32,9 @@ from sortition.decide import (
 )
 from sortition.eval import importance_weights
 from sortition.targets import PolicyTarget, parse_target
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 ARMS = ("cheap", "premium", "standard")  # sorted, as the arm universe would be
 

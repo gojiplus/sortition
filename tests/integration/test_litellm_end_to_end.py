@@ -19,8 +19,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import random
-from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 import pytest
@@ -41,6 +40,9 @@ from sortition.integrations import (  # noqa: E402
 )
 from sortition.store import LogStore  # noqa: E402
 from sortition.targets import AlwaysArm, EpsilonFloor  # noqa: E402
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 CHEAP = "openai/gpt-4o-mini"
 MID = "openai/gpt-4.1"

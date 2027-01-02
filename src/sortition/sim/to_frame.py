@@ -11,10 +11,10 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from sortition.sim.generator import BanditProblem, LoggedData
-
 if TYPE_CHECKING:
     import polars as pl
+
+    from sortition.sim.generator import BanditProblem, LoggedData
 
 
 def to_frame(
