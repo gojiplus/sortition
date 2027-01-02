@@ -52,7 +52,7 @@ eval = [
 ]
 train = [
     "sortition[eval]",
-    "lightgbm>=4.6.0",
+    "lightgbm>=4.7.0",
 ]
 litellm = ["litellm>=1.112.2"]
 metrics = ["prometheus-client>=0.20"]
