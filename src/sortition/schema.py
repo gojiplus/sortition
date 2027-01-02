@@ -15,12 +15,11 @@ mutated, which is what keeps a historical estimate reproducible.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated, Any, Literal
+# Pydantic resolves these annotations at runtime.
+from datetime import datetime
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-
-if TYPE_CHECKING:
-    from datetime import datetime
 
 SCHEMA_VERSION = 1
 
