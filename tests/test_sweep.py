@@ -15,10 +15,9 @@ grid point got luckiest on the split it was scored on.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
-import polars as pl
 import pytest
 
 from sortition.sim import epsilon_greedy_policy, make_problem, sample_logs
@@ -26,6 +25,9 @@ from sortition.sim.to_frame import to_frame
 from sortition.targets import PolicyTarget
 from sortition.train import FrontierPoint, split_three_ways, sweep, train
 from sortition.train.sweep import probabilities_at
+
+if TYPE_CHECKING:
+    import polars as pl
 
 
 def _problem_and_logs(

@@ -14,13 +14,15 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from litellm.integrations.custom_logger import CustomLogger
 
 from sortition import metrics
 from sortition.integrations.adapters import read_decision, to_log_row
-from sortition.store.writer import LogStore
+
+if TYPE_CHECKING:
+    from sortition.store.writer import LogStore
 
 logger = logging.getLogger(__name__)
 

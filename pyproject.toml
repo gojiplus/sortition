@@ -6,7 +6,7 @@ build-backend = "uv_build"
 name = "sortition"
 description = "Counterfactual evaluation for LLM routing policies"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Gaurav Sood" }]
@@ -23,7 +23,8 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Typing :: Typed",
 ]
@@ -39,7 +40,7 @@ version = "0.2.0"
 # The eval path must install without litellm or fastapi: it has to run on a
 # laptop against someone else's parquet file.
 eval = [
-    "scipy>=1.16.0",
+    "scipy>=1.16.1",
     "polars>=2.2.0",
     "duckdb>=2.0.1",
     # Required at runtime by duckdb: .pl() converts results through
@@ -47,11 +48,11 @@ eval = [
     "pyarrow>=26.0.1",
     # The default estimator is doubly robust, so a cross-fitted outcome model is
     # part of the eval path rather than an optional upgrade to it.
-    "scikit-learn>=1.5.2",
+    "scikit-learn>=1.7.2",
 ]
 train = [
     "sortition[eval]",
-    "lightgbm>=4.5",
+    "lightgbm>=4.7.0",
 ]
 litellm = ["litellm>=1.112.2"]
 metrics = ["prometheus-client>=0.20"]
@@ -86,7 +87,7 @@ docs = ["sphinx>=9.2.0", "furo", "myst-parser", "sphinx-copybutton", "py-canon @
 
 [tool.ruff]
 line-length = 88
-target-version = "py313"
+target-version = "py314"
 
 [tool.ruff.lint]
 external = ["DOC"]

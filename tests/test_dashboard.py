@@ -14,7 +14,7 @@ exactly like one computed from a good log.
 from __future__ import annotations
 
 import re
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 import polars as pl
@@ -24,6 +24,9 @@ from sortition.dashboard import render, write
 from sortition.reporting import build
 from sortition.sim import epsilon_greedy_policy, make_problem, sample_logs
 from sortition.sim.to_frame import to_frame
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def _logs(*, epsilon: float = 0.3, n: int = 3_000) -> pl.DataFrame:

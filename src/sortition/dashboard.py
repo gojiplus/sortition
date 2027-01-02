@@ -20,10 +20,10 @@ import html
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from sortition.reporting import Report
-
 if TYPE_CHECKING:
     import polars as pl
+
+    from sortition.reporting import Report
 
 # Categorical slots in fixed order, never cycled. Both modes are selected steps
 # of the same hues rather than an automatic flip. Validated with the skill's

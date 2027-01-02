@@ -15,6 +15,7 @@ mutated, which is what keeps a historical estimate reproducible.
 
 from __future__ import annotations
 
+# Pydantic resolves these annotations at runtime.
 from datetime import datetime
 from typing import Annotated, Any, Literal
 

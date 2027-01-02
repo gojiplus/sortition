@@ -20,12 +20,14 @@ import random
 import threading
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
-from sortition.decide.policy import Policy
 from sortition.decide.thompson import DEFAULT_PROPENSITY_SAMPLES
 from sortition.exploration import epsilon_greedy_propensity
 from sortition.schema import Decision
+
+if TYPE_CHECKING:
+    from sortition.decide.policy import Policy
 
 logger = logging.getLogger(__name__)
 
